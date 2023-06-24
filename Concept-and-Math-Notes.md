@@ -39,8 +39,8 @@ $$\begin{bmatrix}\mbox{d}_x\\
 Which in turn can be used to find $\mbox{b}$:
 
 $$\begin{bmatrix}
-\mbox{b}_x\\
-\mbox{b}_y
+\mbox{b}_u\\
+\mbox{b}_v
 \end{bmatrix} = \frac{\mbox{e}_z}{\mbox{d}_z} \begin{bmatrix}
 \mbox{d}_x\\
 \mbox{d}_y
@@ -93,11 +93,16 @@ Lens-based cameras (as opposed to pinhole cameras) invariably undergo image dist
 
 Using the equations from Approach 1, we need to restructure them to represent the problem we're trying to solve:
 
-$$\begin{bmatrix}\mbox{d}_x\\
+$$\begin{bmatrix}
+\mbox{d}_x\\
 \mbox{d}_y\\
-\mbox{d}_z\end{bmatrix} \div \mbox{R} + \begin{bmatrix}\mbox{c}_x\\
+\mbox{d}_z
+\end{bmatrix} \div \mbox{R} + \begin{bmatrix}
+\mbox{c}_x\\
 \mbox{c}_y\\
-\mbox{c}_z\end{bmatrix} = \begin{bmatrix}\mbox{a}_x\\
+\mbox{c}_z
+\end{bmatrix} = \begin{bmatrix}
+\mbox{a}_x\\
 \mbox{a}_y\\
 \mbox{a}_z\\
 \end{bmatrix}$$
@@ -112,3 +117,40 @@ $$\frac{\mbox{d}_z}{\mbox{e}_z}\left(\begin{bmatrix}
 \mbox{d}_x\\
 \mbox{d}_y
 \end{bmatrix}$$
+
+$$\mbox{d}_z\begin{bmatrix}
+\frac{\mbox{b}_x - \mbox{e}_x}{\mbox{e}_z}\\
+\frac{\mbox{b}_y - \mbox{e}_y}{\mbox{e}_z}\\
+1
+\end{bmatrix} \div \mbox{R} + \begin{bmatrix}
+\mbox{c}_x\\
+\mbox{c}_y\\
+\mbox{c}_z
+\end{bmatrix} = \begin{bmatrix}
+\mbox{a}_x\\
+\mbox{a}_y\\
+\mbox{a}_z\\
+\end{bmatrix}$$
+
+This obviously poses a (minor) problem, since the value of $\mbox{d}\_z$ is defined in terms of $\mbox{a}$, which is now on the target side of the equation. Expanding out the original equation to find its full definition, and using $s$ and $c$ in lieu of $\sin\left(\theta\right)$ and $\cos\left(\theta\right)$ respectively:
+
+$$\begin{align}
+\mbox{R} & = 
+\begin{bmatrix}
+1 & 0 & 0\\
+0 & c_x & s_x\\
+0 & -s_x & c_x
+\end{bmatrix}
+\begin{bmatrix}
+c_y & 0 & -s_y\\
+0 & 1 & 0\\
+s_y & 0 & c_y
+\end{bmatrix}
+\begin{bmatrix}
+c_z & s_z & 0\\
+-s_z & c_z & 0\\
+0 & 0 & 1
+\end{bmatrix}\\
+& = x
+\end{align}
+$$
