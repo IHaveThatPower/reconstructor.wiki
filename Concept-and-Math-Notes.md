@@ -160,7 +160,7 @@ c_x s_y & -s_x & c_x c_y
 c_z & s_z & 0\\
 -s_z & c_z & 0\\
 0 & 0 & 1
-\end{bmatrix}\\
+\end{bmatrix}
 
 \end{align}
 $$
