@@ -134,8 +134,8 @@ $$\mbox{d}_z\begin{bmatrix}
 
 This obviously poses a (minor) problem, since the value of $\mbox{d}\_z$ is defined in terms of $\mbox{a}$, which is now on the target side of the equation. Expanding out the original equation to find its full definition, and using $s$ and $c$ in lieu of $\sin\left(\theta\right)$ and $\cos\left(\theta\right)$ respectively:
 
-$$\begin{align}
-\mbox{R} & = 
+$$
+\mbox{R} = 
 \begin{bmatrix}
 1 & 0 & 0\\
 0 & c_x & s_x\\
@@ -151,12 +151,30 @@ c_z & s_z & 0\\
 -s_z & c_z & 0\\
 0 & 0 & 1
 \end{bmatrix}\\
-& = \begin{bmatrix}
+$$
+
+$$
+\mbox{R} = \begin{bmatrix}
 c_y & 0 & -s_y\\
 s_x s_y & c_x & s_x c_y\\
 c_x s_y & -s_x & c_x c_y
 \end{bmatrix}
+\begin{bmatrix}
+c_z & s_z & 0\\
+-s_z & c_z & 0\\
+0 & 0 & 1
+\end{bmatrix}
+$$
 
-
-\end{align}
+$$
+\mbox{R} = \begin{bmatrix}
+c_y & 0 & -s_y\\
+s_x s_y & c_x & s_x c_y\\
+c_x s_y & -s_x & c_x c_y
+\end{bmatrix}
+\begin{bmatrix}
+c_z & s_z & 0\\
+-s_z & c_z & 0\\
+0 & 0 & 1
+\end{bmatrix}
 $$
