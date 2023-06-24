@@ -56,12 +56,14 @@ u\\
 v\\
 1
 \end{bmatrix} = \mbox{K} \begin{bmatrix}
-\mbox{R} & \mbox{T}
+\mbox{R} & \mbox{T}\\
+0_{1\times3} & 1
 \end{bmatrix} 
 \begin{bmatrix}
 x_w\\
 y_w\\
-z_w
+z_w\\
+1
 \end{bmatrix}$$
 
 Where:
@@ -74,9 +76,12 @@ Where:
     * $\lambda$ is the skew coefficient between the x and y axis, usually 0
     * $u_o, v_o$ represent the principal point, ideally the center of the image
 
-$$\begin{bmatrix}\alpha_x & \lambda & u_0\\
-0 & \alpha_y & v_0\\
-0 & 0 & 1\end{bmatrix}$$
+$$\mbox{K} = \begin{bmatrix}
+\alpha_x & \lambda & u_0 & 0\\
+0 & \alpha_y & v_0 & 0\\
+0 & 0 & 1 & 0\\
+0 & 0 & 0 & 1
+\end{bmatrix}$$
 
 * $\mbox{R}$ - the camera's 3x3 rotation matrix
     * This is identical in form to the three expanded rotation matrices in Approach 1, above.
@@ -134,6 +139,8 @@ c_x s_y c_z + s_x s_z & c_x s_y s_z - s_x c_z & c_x c_y
 $$
 
 # Solving for the coordinate
+
+See [Eight-point algorithm](https://en.wikipedia.org/wiki/Eight-point_algorithm)
 
 $$
 z_c
