@@ -95,26 +95,20 @@ Using the equations from Approach 1, we need to restructure them to represent th
 
 $$\begin{bmatrix}\mbox{d}_x\\
 \mbox{d}_y\\
-\mbox{d}_z\end{bmatrix} = \begin{bmatrix}1 & 0 & 0\\
-0 & \cos\left(\theta_x\right) & \sin\left(\theta_x\right)\\
-0 & -\sin\left(\theta_x\right) & \cos\left(\theta_x\right)\end{bmatrix} \begin{bmatrix}\cos\left(\theta_y\right) & 0 & -\sin\left(\theta_y\right)\\
-0 & 1 & 0\\
-\sin\left(\theta_y\right) & 0 & \cos\left(\theta_y\right)\end{bmatrix} \begin{bmatrix}\cos\left(\theta_z\right) & \sin\left(\theta_z\right) & 0\\
--\sin\left(\theta_z\right) & \cos\left(\theta_z\right) & 0\\
-0 & 0 & 1\end{bmatrix} \left(\begin{bmatrix}\mbox{a}_x\\
+\mbox{d}_z\end{bmatrix} \div \mbox{R} + \begin{bmatrix}\mbox{c}_x\\
+\mbox{c}_y\\
+\mbox{c}_z\end{bmatrix} = \begin{bmatrix}\mbox{a}_x\\
 \mbox{a}_y\\
 \mbox{a}_z\\
-\end{bmatrix} - \begin{bmatrix}\mbox{c}_x\\
-\mbox{c}_y\\
-\mbox{c}_z\end{bmatrix}\right)$$
+\end{bmatrix}$$
 
-$$\begin{bmatrix}
+$$\frac{\mbox{d}_z}{\mbox{e}_z}\left(\begin{bmatrix}
 \mbox{b}_x\\
 \mbox{b}_y
-\end{bmatrix} = \frac{\mbox{e}_z}{\mbox{d}_z} \begin{bmatrix}
-\mbox{d}_x\\
-\mbox{d}_y
-\end{bmatrix} + \begin{bmatrix}
+\end{bmatrix} - \begin{bmatrix}
 \mbox{e}_x\\
 \mbox{e}_y
+\end{bmatrix}\right) = \begin{bmatrix}
+\mbox{d}_x\\
+\mbox{d}_y
 \end{bmatrix}$$
