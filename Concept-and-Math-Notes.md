@@ -3,23 +3,66 @@ Given a sufficient collection of (u,v) coordinates in several different images t
 
 **Dense mesh reconstruction is not the goal.** There are plenty of options that attempt dense mesh reconstruction using similar principles, including using automatic (and dense) feature extraction, but that is contrary the approach desired. We _want_ to specify common points manually. We _do not_ want an automatic reconstruction of the subject; we want to model the subject ourselves, with confidence that our references are posed to give us an accurate basis to do this.
 
-# Concept
-The fundamental concept of 3D projection is well-described on Wikipedia in [3D Projection](https://en.wikipedia.org/wiki/3D_projection#Perspective_projection) and [Camera resectionoing](https://en.wikipedia.org/wiki/Camera_resectioning#Projection), but reproduced here for reference:
+# Projection Equations
+The fundamental concept of 3D projection is well-described on Wikipedia in [3D Projection](https://en.wikipedia.org/wiki/3D_projection#Perspective_projection) and [Camera resectioning](https://en.wikipedia.org/wiki/Camera_resectioning#Projection), but reproduced here for reference.
+
+## Approach 1
 
 * $\mbox{a}_\left(x,y,z\right)$ - the feature coordinate in 3D space
 * $\mbox{c}_\left(x,y,z\right)$ - the camera coordinate in 3D space
 * $\theta_\left(x,y,z\right)$ - the camera rotation as Tait-Bryan/Euler angles
 * $\mbox{e}_\left(x,y,z\right)$ - the display surface relative to $c$
     * Convention usually treats $z$ as positive, though it being negative is more physically correct, but will flip the image
+    * These values describe focal length and other camera intrinsics
 * $\mbox{b}_\left(u,v\right)$ - the feature coordinate in image space
 
-Or:
+To compute $\mbox{b}\_\left(x,y\right)$ using the first formulation,
+we need to find $\mbox{d}\_\left(x,y,z\right)$,
+which is the position of $\mbox{a}\_\left(x,y,z\right)$ with respect to the camera's coordinate system. 
+We do this by subtracting $\mbox{c}$ from $\mbox{a}$ and then applying a rotation of $-\theta$ to the result:
 
-$$z_c\begin{bmatrix}u\\
+$$\begin{bmatrix}\mbox{d}_x\\
+\mbox{d}_y\\
+\mbox{d}_z\end{bmatrix} = \begin{bmatrix}1 & 0 & 0\\
+0 & \cos\left(\theta_x\right) & \sin\left(\theta_x\right)\\
+0 & -\sin\left(\theta_x\right) & \cos\left(\theta_x\right)\end{bmatrix} \begin{bmatrix}\cos\left(\theta_y\right) & 0 & -\sin\left(\theta_y\right)\\
+0 & 1 & 0\\
+\sin\left(\theta_y\right) & 0 & \cos\left(\theta_y\right)\end{bmatrix} \begin{bmatrix}\cos\left(\theta_z\right) & \sin\left(\theta_z\right) & 0\\
+-\sin\left(\theta_z\right) & \cos\left(\theta_z\right) & 0\\
+0 & 0 & 1\end{bmatrix} \left(\begin{bmatrix}\mbox{a}_x\\
+\mbox{a}_y\\
+\mbox{a}_z\\
+\end{bmatrix} - \begin{bmatrix}\mbox{c}_x\\
+\mbox{c}_y\\
+\mbox{c}_z\end{bmatrix}\right)$$
+
+Which in turn can be used to find $\mbox{b}$:
+
+$$\begin{bmatrix}
+\mbox{b}_x\\
+\mbox{b}_y
+\end{bmatrix} = \frac{\mbox{e}_z}{\mbox{d}_z} \begin{bmatrix}
+\mbox{d}_x\\
+\mbox{d}_y
+\end{bmatrix} + \begin{bmatrix}
+\mbox{e}_x\\
+\mbox{e}_y
+\end{bmatrix}$$
+
+## Approach 2
+
+$$z_c\begin{bmatrix}
+u\\
 v\\
-1\end{bmatrix} = \mbox{K} \begin{bmatrix} \mbox{R} & \mbox{T} \end{bmatrix}\begin{bmatrix}x_w\\
+1
+\end{bmatrix} = \mbox{K} \begin{bmatrix}
+\mbox{R} & \mbox{T}\\
+0_{1\times3} & 1
+\end{bmatrix}\begin{bmatrix}
+x_w\\
 y_w\\
-z_w\end{bmatrix}$$
+z_w
+\end{bmatrix}$$
 
 Where:
 
@@ -36,16 +79,19 @@ $$\begin{bmatrix}\alpha_x & \lambda & u_0 & 0\\
 0 & 0 & 1 & 0\end{bmatrix}$$
 
 * $\mbox{R}$ - the camera's 3x3 rotation matrix
+    * This is identical in form to the three expanded rotation matrices in Approach 1, above.
 * $\mbox{T}$ - the camera's position (translation) matrix
     * This is the position of _the origin of world coordinates_ expressed in coordinates of the camera-centered coordinate system, _not_ the coordinates of the camera in world space. The latter would be $C = -R^{-1}T$.
 
-## Alternate formulation of matrices
+# A Note On Camera Distortion
 
-To compute $\mbox{b}\_\left(x,y\right)$ using the first formulation,
-we need to find $\mbox{d}\_\left(x,y,z\right)$,
-which is the position of $\mbox{a}\_\left(x,y,z\right)$ with respect to the camera's coordinate system. 
-We do this by subtracting $\mbox{c}$ from $\mbox{a}$ and then applying a rotation of $-\theta$ to the result
-:
+Lens-based cameras (as opposed to pinhole cameras) invariably undergo image distortion. Software sometimes corrects for this in the captured image. It is possible to estimate and account for this distortion, but it significantly complicates the above equations. 
+
+**For now, images will be treated as undistorted.** As such, users should pre-correct images, if able, before using them. Perhaps in the future, this will be revisited. For further reading on distortion, see [this paper](https://www.cs.ait.ac.th/~mdailey/papers/Bukhari-RadialDistortion.pdf).
+
+# Solving for the coordinate
+
+Using the equations from Approach 1, we need to restructure them to represent the problem we're trying to solve:
 
 $$\begin{bmatrix}\mbox{d}_x\\
 \mbox{d}_y\\
@@ -61,3 +107,14 @@ $$\begin{bmatrix}\mbox{d}_x\\
 \end{bmatrix} - \begin{bmatrix}\mbox{c}_x\\
 \mbox{c}_y\\
 \mbox{c}_z\end{bmatrix}\right)$$
+
+$$\begin{bmatrix}
+\mbox{b}_x\\
+\mbox{b}_y
+\end{bmatrix} = \frac{\mbox{e}_z}{\mbox{d}_z} \begin{bmatrix}
+\mbox{d}_x\\
+\mbox{d}_y
+\end{bmatrix} + \begin{bmatrix}
+\mbox{e}_x\\
+\mbox{e}_y
+\end{bmatrix}$$
