@@ -56,9 +56,9 @@ u\\
 v\\
 1
 \end{bmatrix} = \mbox{K} \begin{bmatrix}
-\mbox{R} & \mbox{T}\\
-0_{1\times3} & 1
-\end{bmatrix}\begin{bmatrix}
+\mbox{R} & \mbox{T}
+\end{bmatrix} 
+\begin{bmatrix}
 x_w\\
 y_w\\
 z_w
@@ -74,9 +74,9 @@ Where:
     * $\lambda$ is the skew coefficient between the x and y axis, usually 0
     * $u_o, v_o$ represent the principal point, ideally the center of the image
 
-$$\begin{bmatrix}\alpha_x & \lambda & u_0 & 0\\
-0 & \alpha_y & v_0 & 0\\
-0 & 0 & 1 & 0\end{bmatrix}$$
+$$\begin{bmatrix}\alpha_x & \lambda & u_0\\
+0 & \alpha_y & v_0\\
+0 & 0 & 1\end{bmatrix}$$
 
 * $\mbox{R}$ - the camera's 3x3 rotation matrix
     * This is identical in form to the three expanded rotation matrices in Approach 1, above.
@@ -89,8 +89,66 @@ Lens-based cameras (as opposed to pinhole cameras) invariably undergo image dist
 
 **For now, images will be treated as undistorted.** As such, users should pre-correct images, if able, before using them. Perhaps in the future, this will be revisited. For further reading on distortion, see [this paper](https://www.cs.ait.ac.th/~mdailey/papers/Bukhari-RadialDistortion.pdf).
 
+# Rotation Matrix
+
+Using $s$ and $c$ in lieu of $\sin\left(\theta\right)$ and $\cos\left(\theta\right)$ respectively, we can condense $\mbox{R}$ thus:
+
+$$
+\mbox{R} = 
+\begin{bmatrix}
+1 & 0 & 0\\
+0 & c_x & s_x\\
+0 & -s_x & c_x
+\end{bmatrix}
+\begin{bmatrix}
+c_y & 0 & -s_y\\
+0 & 1 & 0\\
+s_y & 0 & c_y
+\end{bmatrix}
+\begin{bmatrix}
+c_z & s_z & 0\\
+-s_z & c_z & 0\\
+0 & 0 & 1
+\end{bmatrix}\\
+$$
+
+$$
+\mbox{R} = \begin{bmatrix}
+c_y & 0 & -s_y\\
+s_x s_y & c_x & s_x c_y\\
+c_x s_y & -s_x & c_x c_y
+\end{bmatrix}
+\begin{bmatrix}
+c_z & s_z & 0\\
+-s_z & c_z & 0\\
+0 & 0 & 1
+\end{bmatrix}
+$$
+
+$$
+\mbox{R} = \begin{bmatrix}
+c_y c_z & c_y s_z & -s_y\\
+s_x s_y c_z - c_x s_z & s_x s_y s_z + c_x c_z & s_x c_y\\
+c_x s_y c_z + s_x s_z & c_x s_y s_z - s_x c_z & c_x c_y
+\end{bmatrix}
+$$
+
 # Solving for the coordinate
 
-Using the equations from Approach 2, we need to restructure them as a system of linear equations to represent the problem we're trying to solve:
-
-
+$$
+z_c
+\begin{bmatrix}
+u\\
+v\\
+1
+\end{bmatrix} 
+= \mbox{K} 
+\begin{bmatrix}
+\mbox{R} & \mbox{T}
+\end{bmatrix}
+\begin{bmatrix}
+x_w\\
+y_w\\
+z_w
+\end{bmatrix}
+$$
