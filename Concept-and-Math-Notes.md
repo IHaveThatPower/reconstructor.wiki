@@ -132,7 +132,9 @@ $$\mbox{d}_z\begin{bmatrix}
 \mbox{a}_z\\
 \end{bmatrix}$$
 
-This obviously poses a (minor) problem, since the value of $\mbox{d}\_z$ is defined in terms of $\mbox{a}$, which is now on the target side of the equation. Expanding out the original equation to find its full definition, and using $s$ and $c$ in lieu of $\sin\left(\theta\right)$ and $\cos\left(\theta\right)$ respectively:
+This obviously poses a (minor) problem, since the value of $\mbox{d}\_z$ is defined in terms of $\mbox{a}$, which is now on the target side of the equation. 
+
+Expanding out the original equation to find its full definition, and using $s$ and $c$ in lieu of $\sin\left(\theta\right)$ and $\cos\left(\theta\right)$ respectively:
 
 $$
 \mbox{R} = 
