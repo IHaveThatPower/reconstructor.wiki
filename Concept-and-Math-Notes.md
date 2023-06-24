@@ -151,6 +151,16 @@ c_z & s_z & 0\\
 -s_z & c_z & 0\\
 0 & 0 & 1
 \end{bmatrix}\\
-& = x
+& = \begin{bmatrix}
+c_y & 0 & -s_y\\
+s_x s_y & c_x & s_x c_y\\
+c_x s_y & -s_x & c_x c_y
+\end{bmatrix}
+\begin{bmatrix}
+c_z & s_z & 0\\
+-s_z & c_z & 0\\
+0 & 0 & 1
+\end{bmatrix}\\
+
 \end{align}
 $$
